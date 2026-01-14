@@ -24,5 +24,5 @@ func _process(delta: float) -> void:
 
 func _on_buraco_body_entered(body: Node2D) -> void:
 	fim_de_jogo = true
-	label_tutorial.text = "Fim de Jogo!\nPressione espaço para iniciar."
+	label_tutorial.text = "Fim de Jogo!!\nPressione espaço para iniciar."
 	label_tutorial.visible = true
