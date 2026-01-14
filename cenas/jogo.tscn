@@ -1,0 +1,126 @@
+[gd_scene load_steps=13 format=3 uid="uid://dxx17clg2i6m"]
+
+[ext_resource type="Script" uid="uid://b453o8y8u4hvr" path="res://scripts/jogo.gd" id="1_bkotw"]
+[ext_resource type="Texture2D" uid="uid://0ptafj4edrpx" path="res://sprites/fundo.png" id="1_k46e6"]
+[ext_resource type="Script" uid="uid://b0w4ag1j1q3sf" path="res://scripts/jogador.gd" id="2_32vai"]
+[ext_resource type="Script" uid="uid://bbi73ays3r2wg" path="res://scripts/bola.gd" id="3_1frua"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bkotw"]
+font_size = 30
+
+[sub_resource type="SystemFont" id="SystemFont_dmxwg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dtkcs"]
+font = SubResource("SystemFont_dmxwg")
+font_size = 200
+font_color = Color(0, 0.9019608, 0.93333334, 0.19607843)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kxg5b"]
+size = Vector2(100, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_evvns"]
+size = Vector2(15, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32vai"]
+size = Vector2(20, 958.125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1frua"]
+size = Vector2(577, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bkotw"]
+size = Vector2(584, 20)
+
+[node name="Jogo" type="Node2D"]
+script = ExtResource("1_bkotw")
+
+[node name="fundo" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_k46e6")
+centered = false
+
+[node name="tutorial" type="Label" parent="."]
+offset_right = 540.0
+offset_bottom = 960.0
+text = "Pressione espaço para iniciar"
+label_settings = SubResource("LabelSettings_bkotw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="pongs" type="Label" parent="."]
+visible = false
+offset_right = 540.0
+offset_bottom = 960.0
+text = "0"
+label_settings = SubResource("LabelSettings_dtkcs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="jogador" type="CharacterBody2D" parent="."]
+position = Vector2(270, 930)
+script = ExtResource("2_32vai")
+vel = 400
+
+[node name="ColorRect" type="ColorRect" parent="jogador"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -10.0
+offset_right = 50.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="jogador"]
+shape = SubResource("RectangleShape2D_kxg5b")
+
+[node name="bola" type="CharacterBody2D" parent="."]
+position = Vector2(270, 40)
+script = ExtResource("3_1frua")
+
+[node name="ColorRect" type="ColorRect" parent="bola"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.5
+offset_top = -7.5
+offset_right = 7.5
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bola"]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_evvns")
+
+[node name="parede_esquerda" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="parede_esquerda"]
+position = Vector2(-10, 480)
+shape = SubResource("RectangleShape2D_32vai")
+
+[node name="parede_direita" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="parede_direita"]
+position = Vector2(551, 477.9375)
+shape = SubResource("RectangleShape2D_32vai")
+
+[node name="parede_cima" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="parede_cima"]
+position = Vector2(271, -11)
+shape = SubResource("RectangleShape2D_1frua")
+
+[node name="buraco" type="Area2D" parent="."]
+position = Vector2(270, 930)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="buraco"]
+position = Vector2(2, 41)
+shape = SubResource("RectangleShape2D_bkotw")
+debug_color = Color(0.8469304, 0.32110432, 0.51700646, 0.41960785)
+
+[connection signal="body_entered" from="buraco" to="." method="_on_buraco_body_entered"]
